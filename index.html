@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard de Humores Diários</title>
+    <link rel="icon" href="https://images.emojiterra.com/google/android-10/512px/1f914.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Google+Sans:opsz,wght,GRAD@17..18,400..700,-10&display=swap" rel="stylesheet">
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: "Google Sans", sans-serif;
+        }
+        body, html {
+            display: flex;
+            flex-direction: column;
+            background-color: rgb(176, 126, 204);
+            min-height: 100dvh;
+            padding: 0;
+            margin: 0;
+        }
+        button.card {
+            font-size: 18px;
+        }
+        h1 {
+            margin-bottom: 0;
+            margin-top: 40px;
+        }
+        .cabecalho {
+            height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .conteudo-principal {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 50px 0 40px 0;
+        }
+        .sessao-cards {
+            display: flex;
+            gap: 25px;
+        }
+        .card {
+            height: 200px;
+            width: 175px;
+            border: 4px solid black;
+            border-radius: 5px;
+            box-shadow: 5px 5px 10px;
+            margin: 0 0 70px 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .card:hover {
+            transition: 0.25s;
+            cursor: pointer;
+            transform: scale(1.05);
+            box-shadow: 10px 10px 15px;
+        }
+        .card:focus {
+            border-color: rgb(255, 46, 92);
+        }
+        .cardFeliz {
+            background-color: rgb(255, 255, 157);
+        }
+        .cardBom {
+            background-color: rgb(102, 205, 170);
+        }
+        .cardNormal {
+            background-color: rgb(211, 211, 211);
+        }
+        .cardTriste {
+            background-color: rgb(138, 138, 255);
+        }
+        .rodape {
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            flex: 1;
+        }
+        .sessao-resumo {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+        #mensagemCard {
+            margin-top: 0;
+            text-align: center;
+        }
+        footer > p {
+            margin-top: 0;
+        }
+        @media (max-width: 600px) {
+            .sessao-cards {
+                flex-direction: column;
+                gap: 0;
+            }
+            .card {
+                margin: 0 0 30px 0;
+            }
+            h1 {
+                font-size: x-large;
+            }
+        }
+        @media (max-width: 1200px) and (min-width: 601px) {
+            .sessao-cards {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+            }
+            .card {
+                margin-bottom: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="cabecalho">
+        <h1>Como foi o seu dia Hoje ?</h1>
+    </header>
+
+    <main class="conteudo-principal">
+        <section class="sessao-cards">
+            <button class="card cardFeliz" id="cardFeliz">Feliz😀</button>
+            <button class="card cardBom" id="cardBom">Bom🙂</button>
+            <button class="card cardNormal" id="cardNormal">Normal😐</button>
+            <button class="card cardTriste" id="cardTriste">Triste😢</button>
+        </section>
+
+        <section class="sessao-resumo">
+            <h2>Resumo</h2>
+            <p id="nomeCard"></p>
+            <p id="mensagemCard"></p>
+        </section>
+    </main>
+
+    <footer class="rodape">
+        <p>&copy; 2025 Google. Todos os direitos reservados.</p>
+    </footer>
+
+    <script>
+        const acaoCardClicado = {
+            cardFeliz: {
+                nomeCard: "Feliz😀",
+                mensagem: "Que ótimo! Continue fazendo o que te faz bem e planeje algo positivo para os próximos dias.",
+                corDeFundo: "rgb(255, 230, 170)"
+            },
+            cardBom: {
+                nomeCard: "Bom🙂",
+                mensagem: "Seu dia foi bom! Tente manter essa rotina e aproveite para dar pequenos passos em direção aos seus objetivos.",
+                corDeFundo: "rgb(180, 230, 215)"
+            },
+            cardNormal: {
+                nomeCard: "Normal😐",
+                mensagem: "Um dia normal também faz parte. Que tal fazer algo simples hoje para transformar o comum em algo melhor?",
+                corDeFundo: "rgb(225, 225, 235)"
+            },
+            cardTriste: {
+                nomeCard: "Triste😢",
+                mensagem: "Sinto muito que o dia tenha sido difícil. Tente descansar, conversar com alguém de confiança e lembrar que dias melhores virão.",
+                corDeFundo: "rgb(170, 180, 240)"
+            }
+        };
+
+        document.getElementById("cardFeliz").onclick = () => mostrarMensagemCard("cardFeliz");
+        document.getElementById("cardBom").onclick = () => mostrarMensagemCard("cardBom");
+        document.getElementById("cardNormal").onclick = () => mostrarMensagemCard("cardNormal");
+        document.getElementById("cardTriste").onclick = () => mostrarMensagemCard("cardTriste");
+
+        function mostrarMensagemCard(cardId) {
+
+            const card = acaoCardClicado[cardId];
+
+            document.body.style.backgroundColor = card.corDeFundo;
+            document.getElementById("nomeCard").innerText = `Hoje seu humor foi: ${card.nomeCard}`;
+            document.getElementById("mensagemCard").innerText = card.mensagem;
+        
+        }
+    </script>
+</body>
+</html>
